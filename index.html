@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генератор новогодних подарков — 5 идей под ваш бюджет</title>
+<meta name="description" content="Подберите 5 идей подарков на Новый год: по полу, возрасту, увлечениям и бюджету. Включая варианты своими руками с инструкциями.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F4F7FB;
+    --text: #1E293B;
+    --muted: #64748B;
+    --accent: #FF9EB5;
+    --accent-2: #B39DDB;
+    --panel-bg: rgba(255, 255, 255, 0.75);
+    --panel-brd: rgba(255, 255, 255, 0.95);
+    --radius: 26px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  [hidden]{display:none !important}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    overflow-x:hidden;
+    color:var(--text);
+    font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    background:var(--bg);
+  }
+
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background:
+      radial-gradient(1200px 800px at 10% 0%, #E0F2FE 0%, transparent 60%),
+      radial-gradient(1000px 700px at 90% 10%, #FCE7F3 0%, transparent 60%),
+      radial-gradient(900px 900px at 50% 100%, #EDE9FE 0%, transparent 60%),
+      var(--bg);
+  }
+
+  body.is-locked{overflow:hidden}
+
+  #snow{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+  .page{
+    position:relative;
+    z-index:1;
+    max-width:1320px;
+    margin:0 auto;
+    padding:28px 18px 72px;
+  }
+
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:26px;
+    align-items:center;
+    padding:14px 0 34px;
+    text-align:center;
+  }
+  .hero-copy{min-width:0}
+
+  .hero h1{
+    font-family:'Unbounded',sans-serif;font-weight:800;
+    font-size:clamp(24px, 4.5vw, 52px);
+    line-height:1.1;
+    letter-spacing:-.025em;
+    margin:0 0 16px;
+    color:#1E293B;
+    overflow-wrap:break-word;
+    text-wrap:balance;
+  }
+  .hero h1 .hl{
+    background:linear-gradient(100deg,#FF9EB5 0%,#B39DDB 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{
+    max-width:640px;margin:0 auto;color:var(--muted);
+    font-size:clamp(15px,2.2vw,18px);font-weight:500;
+  }
+
+  @media (min-width:900px){
+    .hero{
+      grid-template-columns:minmax(0, 1fr) auto;
+      text-align:left;gap:44px;padding:18px 0 42px;
+    }
+    .hero-sub{margin:0;max-width:540px}
+  }
+
+  /* ---------------- SNOW GLOBE ---------------- */
+  .globe-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin:6px auto 0;
+    align-self:center;
+    -webkit-user-select:none;user-select:none;
+  }
+  @media (min-width:900px){ .globe-wrap{margin:0} }
+
+  /* Обёртка шара + подставки: единый «подиум», который анимируется целиком */
+  .globe-stage{
+    position:relative;
+    width:clamp(240px, 50vw, 340px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    transform-origin:50% 100%;
+    will-change:transform;
+  }
+
+  .globe{
+    position:relative;
+    width:100%;
+    aspect-ratio:1 / 1;
+    height:auto;
+    border-radius:50%;
+    overflow:hidden;
+    cursor:grab;
+    touch-action:none;
+    box-shadow:
+      0 32px 52px -26px rgba(120,150,200,.4),
+      0 0 0 1.5px rgba(255,255,255,.8);
+    -webkit-tap-highlight-color:transparent;
+    z-index:1;
+  }
+  .globe:active{cursor:grabbing}
+  .globe:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+
+  .globe-scene{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;
+    pointer-events:none;
+    z-index:1;
+  }
+  #globeCanvas{
+    position:absolute;inset:0;width:100%;height:100%;
+    pointer-events:none;
+    z-index:2;
+  }
+
+  .globe-glass{
+    position:absolute;inset:0;border-radius:50%;
+    pointer-events:none;
+    z-index:3;
+    background:
+      radial-gradient(circle at 28% 17%, rgba(255,255,255,.6) 0%, rgba(255,255,255,.1) 20%, rgba(255,255,255,0) 50%),
+      radial-gradient(circle at 74% 87%, rgba(255,255,255,.3) 0%, rgba(255,255,255,0) 26%);
+  }
+  .globe-glass::before{
+    content:'';position:absolute;
+    left:64%;top:17%;width:9%;height:9%;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.7),rgba(255,255,255,0) 70%);
+  }
+  .globe-glass::after{
+    content:'';position:absolute;
+    left:12%;top:11%;width:41%;height:15%;
+    border-radius:50%;
+    background:linear-gradient(100deg,rgba(255,255,255,.6),rgba(255,255,255,0));
+    transform:rotate(-30deg);
+    filter:blur(.6px);
+  }
+
+  /* Подставка в цветах оригинала — теперь всегда 72% ширины шара */
+  .globe-base{
+    display:block;
+    width:72%;
+    height:auto;
+    margin-top:-21%;
+    position:relative;
+    z-index:2;
+    pointer-events:none;
+    filter:drop-shadow(0 14px 22px rgba(160,130,110,.28));
+  }
+
+  .globe-hint{
+    margin:8px 0 0;
+    font-size:11.5px;font-weight:800;letter-spacing:.09em;
+    text-transform:uppercase;color:#94A3B8;
+  }
+
+  /* 5 вариантов «подпрыгнуть и покачаться» */
+  .globe-stage.is-bouncing-1{ animation:bounce1 1.05s cubic-bezier(.34,1.25,.64,1); }
+  .globe-stage.is-bouncing-2{ animation:bounce2 1.15s ease-in-out; }
+  .globe-stage.is-bouncing-3{ animation:bounce3 1.15s cubic-bezier(.34,1.4,.64,1); }
+  .globe-stage.is-bouncing-4{ animation:bounce4 0.9s  cubic-bezier(.34,1.25,.64,1); }
+  .globe-stage.is-bouncing-5{ animation:bounce5 1.2s  ease-in-out; }
+
+  /* 1 — «Мячик»: высоко, затем два затухающих отскока */
+  @keyframes bounce1{
+    0%   { transform:translateY(0) rotate(0deg); }
+    15%  { transform:translateY(-30px) rotate(-4deg); }
+    30%  { transform:translateY(0) rotate(0deg); }
+    42%  { transform:translateY(-14px) rotate(2deg); }
+    55%  { transform:translateY(0) rotate(0deg); }
+    68%  { transform:translateY(-6px) rotate(-1deg); }
+    82%  { transform:translateY(0) rotate(0deg); }
+    100% { transform:translateY(0) rotate(0deg); }
+  }
+  /* 2 — «Качели»: влево, вправо, с затуханием */
+  @keyframes bounce2{
+    0%   { transform:translateY(0) rotate(0deg); }
+    12%  { transform:translateY(-8px) rotate(-8deg); }
+    30%  { transform:translateY(0) rotate(8deg); }
+    48%  { transform:translateY(-6px) rotate(-5deg); }
+    66%  { transform:translateY(0) rotate(4deg); }
+    82%  { transform:translateY(-2px) rotate(-1deg); }
+    100% { transform:translateY(0) rotate(0deg); }
+  }
+  /* 3 — «Прыжок со сквошем»: высоко, сплющивается о землю */
+  @keyframes bounce3{
+    0%   { transform:translateY(0) rotate(0deg) scale(1, 1); }
+    12%  { transform:translateY(-36px) rotate(3deg) scale(0.98, 1.03); }
+    26%  { transform:translateY(0) rotate(0deg) scale(1.05, 0.95); }
+    32%  { transform:translateY(0) rotate(0deg) scale(0.97, 1.03); }
+    44%  { transform:translateY(-20px) rotate(-2deg) scale(1, 1); }
+    58%  { transform:translateY(0) rotate(0deg) scale(1.03, 0.97); }
+    70%  { transform:translateY(-8px) rotate(1deg) scale(1, 1); }
+    84%  { transform:translateY(0) rotate(0deg); }
+    100% { transform:translateY(0) rotate(0deg); }
+  }
+  /* 4 — «Три подскока»: быстро и ритмично */
+  @keyframes bounce4{
+    0%   { transform:translateY(0) rotate(0deg); }
+    12%  { transform:translateY(-18px) rotate(-3deg); }
+    24%  { transform:translateY(0) rotate(0deg); }
+    36%  { transform:translateY(-18px) rotate(3deg); }
+    48%  { transform:translateY(0) rotate(0deg); }
+    60%  { transform:translateY(-18px) rotate(-2deg); }
+    72%  { transform:translateY(0) rotate(0deg); }
+    86%  { transform:translateY(-4px) rotate(0deg); }
+    100% { transform:translateY(0) rotate(0deg); }
+  }
+  /* 5 — «Качание с поворотом»: подпрыгивает и поворачивается в стороны */
+  @keyframes bounce5{
+    0%   { transform:translateY(0) rotate(0deg); }
+    15%  { transform:translateY(-24px) rotate(-8deg); }
+    30%  { transform:translateY(-4px) rotate(9deg); }
+    45%  { transform:translateY(-18px) rotate(-6deg); }
+    60%  { transform:translateY(0) rotate(4deg); }
+    75%  { transform:translateY(-6px) rotate(-2deg); }
+    90%  { transform:translateY(0) rotate(0deg); }
+    100% { transform:translateY(0) rotate(0deg); }
+  }
+
+  /* ---------------- LAYOUT ---------------- */
+  .layout{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
+  @media (min-width:1024px){ .layout{grid-template-columns:400px minmax(0, 1fr);gap:32px} }
+
+  /* ---------------- PANEL / FORM ---------------- */
+  .panel{
+    background:var(--panel-bg);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border:1px solid var(--panel-brd);
+    border-radius:var(--radius);
+    padding:22px 20px 24px;
+    box-shadow:0 20px 40px -20px rgba(120,150,200,.15);
+  }
+
+  .form-head{margin-bottom:20px}
+  .form-head h2{
+    font-family:'Unbounded',sans-serif;font-size:19px;font-weight:700;
+    letter-spacing:-.01em;margin:0 0 6px;color:#1E293B;
+  }
+  .form-head p{margin:0;color:var(--muted);font-size:14px}
+
+  .field{border:0;padding:0;margin:0 0 20px;min-width:0}
+  .field legend{
+    display:block;width:100%;padding:0;margin:0 0 10px;
+    font-family:'Unbounded',sans-serif;font-size:11.5px;font-weight:600;
+    letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
+  }
+  .legend-hint{
+    font-family:'Manrope',sans-serif;font-size:11px;letter-spacing:.02em;
+    text-transform:none;color:#94A3B8;font-weight:600;
+  }
+
+  .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px}
+
+  .chip{position:relative;display:block}
+  .chip input{
+    position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none;
+  }
+  .chip span{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    min-height:48px;padding:8px 12px;border-radius:14px;
+    border:1.5px solid #E2E8F0;
+    background:#FFFFFF;
+    color:var(--text);font-size:14px;font-weight:700;line-height:1.2;
+    cursor:pointer;
+    transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .chip span:hover{border-color:#FF9EB5;background:#FFF0F3}
+  .chip input:checked + span{
+    background:linear-gradient(135deg, #FFD1DC, #E6E6FA);
+    border-color:#FF9EB5;color:#1E293B;
+    box-shadow:0 6px 16px -8px rgba(255,158,181,.6);
+  }
+  .chip input:focus-visible + span{outline:3px solid #B39DDB;outline-offset:2px}
+  .chip input:active + span{transform:scale(.97)}
+
+  .form-error{
+    margin:0 0 14px;padding:12px 14px;border-radius:14px;
+    background:#FEF2F2;
+    border:1px solid #FECACA;
+    color:#B91C1C;font-size:14px;font-weight:700;
+  }
+
+  .btn-primary{
+    width:100%;min-height:58px;padding:0 18px;border:0;border-radius:16px;
+    background:linear-gradient(135deg,#FF9EB5,#B39DDB);
+    color:#FFFFFF;
+    font-family:'Unbounded',sans-serif;font-size:15px;font-weight:700;
+    letter-spacing:.01em;cursor:pointer;
+    box-shadow:0 12px 24px -10px rgba(179,157,219,.6), inset 0 1px 0 rgba(255,255,255,.4);
+    transition:transform .18s ease,filter .18s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  .btn-primary:active{transform:translateY(0) scale(.99)}
+  .btn-primary:focus-visible{outline:3px solid #B39DDB;outline-offset:3px}
+
+  .form-note{
+    margin:12px 0 0;text-align:center;color:var(--muted);
+    font-size:12.5px;font-weight:500;
+  }
+
+  /* ---------------- RESULTS ---------------- */
+  .results-head{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;flex-wrap:wrap;margin-bottom:16px;
+  }
+  .results-head h2{
+    font-family:'Unbounded',sans-serif;font-size:clamp(19px,3vw,26px);
+    font-weight:700;letter-spacing:-.02em;margin:0;color:#1E293B;
+  }
+
+  .btn-ghost{
+    min-height:46px;padding:0 18px;border-radius:14px;
+    background:#FFFFFF;
+    border:1.5px solid #E2E8F0;
+    color:var(--text);font-family:'Manrope',sans-serif;
+    font-size:14px;font-weight:800;cursor:pointer;
+    transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-ghost:hover{background:#FFF0F3;border-color:#FF9EB5;color:#1E293B}
+  .btn-ghost:active{transform:scale(.98)}
+  .btn-ghost:focus-visible{outline:3px solid #B39DDB;outline-offset:3px}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media (min-width:1200px){ .grid{grid-template-columns:1fr 1fr} }
+
+  /* ---------- EMPTY STATE ---------- */
+  .empty{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:14px;min-height:400px;padding:40px 22px;
+    border:2px dashed #E2E8F0;
+    border-radius:var(--radius);
+    background:rgba(255,255,255,.4);
+  }
+  .empty h3{font-family:'Unbounded',sans-serif;font-size:18px;font-weight:600;margin:0;color:#1E293B}
+  .empty p{margin:0;max-width:340px;color:var(--muted);font-size:14.5px}
+  .flake{animation:spin 14s linear infinite;filter:drop-shadow(0 4px 12px rgba(179,157,219,.4))}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- CARD ---------- */
+  .card{
+    position:relative;display:block;
+    border-radius:22px;overflow:hidden;
+    text-decoration:none;color:inherit;
+    background:#FFFFFF;
+    border:1px solid #F1F5F9;
+    box-shadow:0 10px 30px -10px rgba(120,150,200,.15);
+    animation:cardIn .66s cubic-bezier(.2,.85,.25,1) both;
+    animation-delay:calc(var(--i,0) * 85ms);
+    transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .card--diy{cursor:pointer}
+  .card:hover,
+  .card:focus-visible{
+    border-color:#FF9EB5;
+    box-shadow:0 20px 40px -15px rgba(255,158,181,.3),0 10px 30px -10px rgba(120,150,200,.15);
+    background:#FFFBFB;
+  }
+  .card:focus-visible{outline:3px solid #B39DDB;outline-offset:3px}
+
+  @keyframes cardIn{
+    from{opacity:0;transform:translateY(36px) rotate(-2.2deg) scale(.955);clip-path:inset(0 0 100% 0)}
+    to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+  }
+  .card.is-out{
+    animation:cardOut .42s cubic-bezier(.45,0,.6,1) both;
+    animation-delay:calc(var(--i,0) * 48ms);
+  }
+  @keyframes cardOut{
+    from{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+    to{opacity:0;transform:translateY(-16px) rotate(2.4deg) scale(.93);clip-path:inset(0 0 100% 0)}
+  }
+
+  /* ---------- THUMB ---------- */
+  .thumb{
+    position:relative;height:164px;overflow:hidden;
+    background:linear-gradient(180deg,#F8FAFC,#F1F5F9);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .thumb-glow{
+    position:absolute;left:8%;right:8%;top:-16%;bottom:22%;
+    background:var(--c,#a9d9f7);
+    opacity:.25;filter:blur(38px);border-radius:50%;
+    pointer-events:none;
+    animation:glowPulse 5s ease-in-out infinite;
+    animation-delay:calc(var(--i,0) * -0.9s);
+  }
+  @keyframes glowPulse{
+    0%,100%{opacity:.2;transform:scale(.94)}
+    50%{opacity:.35;transform:scale(1.05)}
+  }
+  .thumb::after{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 118%,rgba(200,210,230,.2),transparent 60%);
+  }
+
+  .thumb-stage{
+    position:relative;z-index:2;
+    display:grid;place-items:center;
+    width:100%;height:100%;
+    animation:floaty 5.5s ease-in-out infinite;
+    animation-delay:calc(var(--i,0) * -0.72s);
+  }
+  @keyframes floaty{
+    0%,100%{transform:translateY(-4px)}
+    50%{transform:translateY(4px)}
+  }
+
+  .art{
+    display:block;width:128px;height:128px;
+    object-fit:contain;
+    filter:drop-shadow(0 12px 16px rgba(120,150,200,.25));
+    transition:transform .35s cubic-bezier(.2,.9,.3,1);
+  }
+  .card:hover .art,
+  .card:focus-visible .art{transform:rotate(-4deg) scale(1.07)}
+
+  .thumb-price{
+    position:absolute;left:12px;bottom:12px;z-index:3;
+    padding:6px 12px;border-radius:999px;
+    background:#FFFFFF;
+    border:1px solid #E2E8F0;
+    color:#1E293B;font-size:13px;font-weight:800;
+    box-shadow:0 4px 12px rgba(0,0,0,.05);
+  }
+  .thumb-diy{
+    position:absolute;top:12px;left:12px;z-index:3;
+    padding:6px 11px;border-radius:999px;
+    background:linear-gradient(135deg, #FFD1DC, #E6E6FA);
+    color:#1E293B;
+    font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    box-shadow:0 4px 12px rgba(255,158,181,.4);
+  }
+  .thumb-go{
+    position:absolute;top:12px;right:12px;z-index:3;
+    width:30px;height:30px;border-radius:50%;
+    display:grid;place-items:center;
+    background:#FFFFFF;
+    border:1px solid #E2E8F0;
+    color:#1E293B;font-size:14px;font-weight:700;
+    box-shadow:0 4px 12px rgba(0,0,0,.05);
+  }
+
+  .card-body{padding:16px 18px 20px}
+  .card-title{
+    font-family:'Unbounded',sans-serif;font-size:16.5px;font-weight:600;
+    line-height:1.32;letter-spacing:-.01em;margin:0 0 8px;color:#1E293B;
+  }
+  .card-desc{margin:0 0 13px;color:var(--muted);font-size:14.5px;line-height:1.5}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .tag{
+    font-size:11.5px;font-weight:800;letter-spacing:.02em;
+    padding:5px 10px;border-radius:999px;
+    background:#E0F2FE;
+    border:1px solid #BAE6FD;
+    color:#0284C7;
+  }
+  .card-cta{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:13px;font-weight:800;color:#FF9EB5;
+    cursor:pointer;
+  }
+  .card-cta .arr{transition:transform .2s ease}
+  .card:hover .card-cta .arr{transform:translateX(4px)}
+
+  /* ---------------- MODAL ---------------- */
+  .modal{
+    position:fixed;inset:0;z-index:100;
+    display:grid;place-items:center;
+    padding:16px;
+    perspective:1200px;
+  }
+  .modal-backdrop{
+    position:absolute;inset:0;
+    background:rgba(15,23,42,.3);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    animation:fadeIn .3s ease both;
+  }
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes fadeOut{from{opacity:1}to{opacity:0}}
+
+  .modal-panel{
+    position:relative;
+    width:100%;max-width:580px;
+    max-height:88vh;overflow-y:auto;
+    padding:22px 20px 26px;
+    border-radius:26px;
+    border:1px solid #FFFFFF;
+    background:#FFFFFF;
+    box-shadow:0 40px 80px -20px rgba(120,150,200,.3);
+    animation:panelIn .46s cubic-bezier(.2,.9,.25,1) both;
+  }
+  @keyframes panelIn{
+    from{opacity:0;transform:translateY(34px) scale(.93) rotateX(10deg)}
+    to{opacity:1;transform:none}
+  }
+  .modal.is-closing .modal-panel{animation:panelOut .26s ease both}
+  .modal.is-closing .modal-backdrop{animation:fadeOut .26s ease both}
+  @keyframes panelOut{
+    from{opacity:1;transform:none}
+    to{opacity:0;transform:translateY(20px) scale(.95) rotateX(-6deg)}
+  }
+
+  .modal-close{
+    position:absolute;top:14px;right:14px;
+    width:40px;height:40px;border-radius:50%;
+    display:grid;place-items:center;
+    background:#F1F5F9;
+    border:1.5px solid #E2E8F0;
+    color:#1E293B;font-size:20px;line-height:1;cursor:pointer;
+    transition:background .16s ease,border-color .16s ease,transform .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .modal-close:hover{background:#FFE4E6;border-color:#FF9EB5;color:#1E293B}
+  .modal-close:active{transform:scale(.94)}
+  .modal-close:focus-visible{outline:3px solid #B39DDB;outline-offset:3px}
+
+  .modal-art{
+    display:grid;place-items:center;
+    height:168px;margin:-6px 0 6px;
+    border-radius:20px;
+    background:
+      radial-gradient(120% 100% at 50% 0%,#F8FAFC,transparent 62%),
+      #F1F5F9;
+    border:1px solid #E2E8F0;
+  }
+  .modal-art .art{width:140px;height:140px}
+
+  .modal-kicker{
+    margin:0 0 8px;
+    font-family:'Unbounded',sans-serif;
+    font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:#FF9EB5;
+  }
+  .modal-title{
+    font-family:'Unbounded',sans-serif;
+    font-size:clamp(19px,3.4vw,24px);font-weight:700;line-height:1.24;
+    letter-spacing:-.02em;margin:0 0 10px;color:#1E293B;
+  }
+  .modal-desc{margin:0 0 20px;color:var(--muted);font-size:15px;line-height:1.55}
+
+  .modal-cols{display:grid;gap:18px}
+  @media (min-width:620px){ .modal-cols{grid-template-columns:1fr 1.15fr;gap:22px} }
+
+  .modal-cols h3{
+    font-family:'Unbounded',sans-serif;
+    font-size:11.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+    margin:0 0 10px;color:#0284C7;
+  }
+
+  .mat-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .mat-list li{
+    position:relative;padding-left:20px;
+    font-size:14px;font-weight:500;color:#334155;line-height:1.45;
+  }
+  .mat-list li::before{
+    content:'';position:absolute;left:2px;top:8px;
+    width:7px;height:7px;border-radius:50%;
+    background:#FF9EB5;
+    box-shadow:0 0 8px rgba(255,158,181,.4);
+  }
+
+  .step-list{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;gap:11px}
+  .step-list li{
+    counter-increment:st;
+    position:relative;padding-left:34px;
+    font-size:14px;font-weight:500;color:#334155;line-height:1.5;
+  }
+  .step-list li::before{
+    content:counter(st);
+    position:absolute;left:0;top:0;
+    width:24px;height:24px;border-radius:8px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg, #FFD1DC, #E6E6FA);
+    color:#1E293B;
+    font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700;
+  }
+
+  /* ---------------- FOOTER ---------------- */
+  .site-footer{
+    margin-top:46px;padding-top:22px;
+    border-top:1px solid #E2E8F0;
+    text-align:center;color:var(--muted);font-size:13px;line-height:1.7;
+  }
+  .site-footer strong{color:#FF9EB5;font-weight:800}
+
+  /* ---------------- REDUCED MOTION ---------------- */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation-duration:.001ms !important;
+      animation-delay:0ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+    }
+  }
+
+  @media (max-width:520px){
+    .page{padding:18px 14px 56px}
+    .panel{padding:18px 15px 20px;border-radius:22px}
+    .chips{grid-template-columns:1fr 1fr;gap:7px}
+    .chip span{min-height:52px;font-size:13.5px;padding:8px 8px}
+    .thumb{height:150px}
+    .art{width:114px;height:114px}
+    .card-body{padding:14px 15px 18px}
+    .modal-panel{padding:18px 15px 22px;border-radius:22px}
+    .modal-art{height:146px}
+    .modal-art .art{width:120px;height:120px}
+  }
+
+  @media (max-width:380px){
+    .hero h1{font-size:clamp(22px, 7vw, 26px)}
+    .globe-stage{width:220px}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="page">
+
+  <header class="hero">
+
+    <div class="hero-copy">
+      <h1>Генератор <span class="hl">новогодних подарков</span></h1>
+      <p class="hero-sub">Ответьте на пять вопросов — и получите пять идей под разные бюджеты. Нажмите на карточку: покупные подарки откроют поиск, а сделанные своими руками — пошаговую инструкцию.</p>
+    </div>
+
+    <!-- ================= СНЕЖНЫЙ ШАР ================= -->
+    <div class="globe-wrap">
+      <div class="globe-stage" id="globeStage">
+        <div class="globe" id="globe" tabindex="0" role="button"
+             aria-label="Снежный шар. Потрясите его мышкой или пальцем.">
+          <img class="globe-scene" src="icons/globe-scene.png" alt="Снежный шар с ёлкой и снеговиком" draggable="false">
+          <canvas id="globeCanvas" aria-hidden="true"></canvas>
+          <span class="globe-glass" aria-hidden="true"></span>
+        </div>
+
+        <svg class="globe-base" viewBox="0 0 240 95" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"  stop-color="#F0D8BF"/>
+              <stop offset="18%" stop-color="#E5C6A9"/>
+              <stop offset="55%" stop-color="#CDB29C"/>
+              <stop offset="100%" stop-color="#B79885"/>
+            </linearGradient>
+            <linearGradient id="gBaseRim" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"  stop-color="#FAE8D5"/>
+              <stop offset="100%" stop-color="#E5C6A9"/>
+            </linearGradient>
+          </defs>
+
+          <path d="
+            M 0 18
+            Q 120 90 240 18
+            L 240 72
+            Q 240 92 220 92
+            L 20 92
+            Q 0 92 0 72
+            Z
+          " fill="url(#gBase)"/>
+
+          <path d="M 0 18 Q 120 90 240 18"
+                fill="none" stroke="url(#gBaseRim)" stroke-width="2.5" opacity="0.95"/>
+        </svg>
+      </div>
+
+      <p class="globe-hint">Потрясите шар</p>
+    </div>
+
+  </header>
+
+  <main class="layout">
+
+    <!-- ================= ФОРМА ================= -->
+    <form class="panel" id="giftForm" novalidate>
+
+      <div class="form-head">
+        <h2>Расскажите о получателе</h2>
+        <p>Чем точнее ответы — тем удачнее идеи.</p>
+      </div>
+
+      <fieldset class="field">
+        <legend>Пол</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="gender" value="male"><span>Мужской</span></label>
+          <label class="chip"><input type="radio" name="gender" value="female"><span>Женский</span></label>
+          <label class="chip"><input type="radio" name="gender" value="any"><span>Не важно</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Возраст</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="age" value="child"><span>0–12 лет</span></label>
+          <label class="chip"><input type="radio" name="age" value="teen"><span>13–17 лет</span></label>
+          <label class="chip"><input type="radio" name="age" value="young"><span>18–29 лет</span></label>
+          <label class="chip"><input type="radio" name="age" value="adult"><span>30–45 лет</span></label>
+          <label class="chip"><input type="radio" name="age" value="senior"><span>46+ лет</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Увлечения <span class="legend-hint">можно несколько</span></legend>
+        <div class="chips" id="hobbies"></div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Бюджет на один подарок</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="budget" value="1"><span>до 1 500 ₽</span></label>
+          <label class="chip"><input type="radio" name="budget" value="2"><span>до 3 500 ₽</span></label>
+          <label class="chip"><input type="radio" name="budget" value="3"><span>до 8 000 ₽</span></label>
+          <label class="chip"><input type="radio" name="budget" value="4" checked><span>Без ограничений</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Подарок своими руками</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="diy" value="yes"><span>Да, интересно</span></label>
+          <label class="chip"><input type="radio" name="diy" value="any" checked><span>Не важно</span></label>
+          <label class="chip"><input type="radio" name="diy" value="no"><span>Только покупное</span></label>
+        </div>
+      </fieldset>
+
+      <p class="form-error" id="formError" role="alert" hidden></p>
+
+      <button class="btn-primary" type="submit">Подобрать подарки</button>
+      <p class="form-note">Бесплатно, без регистрации. 5 идей за один клик.</p>
+    </form>
+
+    <!-- ================= РЕЗУЛЬТАТЫ ================= -->
+    <section class="results" aria-label="Подобранные подарки">
+      <div class="results-head">
+        <h2 id="resultsTitle">Ваши идеи</h2>
+        <button class="btn-ghost" id="againBtn" type="button" hidden>Ещё варианты</button>
+      </div>
+
+      <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="empty" id="empty">
+        <svg class="flake" viewBox="-32 -32 64 64" width="88" height="88" aria-hidden="true">
+          <defs>
+            <linearGradient id="fl" x1="0" y1="-1" x2="0" y2="1">
+              <stop offset="0" stop-color="#FF9EB5"/>
+              <stop offset="1" stop-color="#B39DDB"/>
+            </linearGradient>
+            <g id="arm" stroke="url(#fl)" stroke-width="2.6" stroke-linecap="round" fill="none">
+              <path d="M0 0V-25"/>
+              <path d="M0-13l-7-7"/>
+              <path d="M0-13l7-7"/>
+            </g>
+          </defs>
+          <use href="#arm"/>
+          <use href="#arm" transform="rotate(60)"/>
+          <use href="#arm" transform="rotate(120)"/>
+          <use href="#arm" transform="rotate(180)"/>
+          <use href="#arm" transform="rotate(240)"/>
+          <use href="#arm" transform="rotate(300)"/>
+        </svg>
+        <h3>Здесь появятся пять идей</h3>
+        <p>Выберите пол, возраст, увлечения и бюджет — и нажмите «Подобрать подарки».</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Новый год 2027</strong> · Проект «Пять идей» · Идеи носят рекомендательный характер, цены — ориентировочные.</p>
+  </footer>
+
+</div>
+
+<!-- ================= МОДАЛЬНОЕ ОКНО (DIY) ================= -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <button class="modal-close" type="button" data-close aria-label="Закрыть инструкцию">&#10005;</button>
+    <div class="modal-art" id="modalArt"></div>
+    <p class="modal-kicker" id="modalKicker">Своими руками</p>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-cols">
+      <section>
+        <h3>Материалы</h3>
+        <ul class="mat-list" id="modalMaterials"></ul>
+      </section>
+      <section>
+        <h3>Как сделать</h3>
+        <ol class="step-list" id="modalSteps"></ol>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     1. ДАННЫЕ
+     ============================================================ */
+
+  var HOBBY_LIST = [
+    ['tech','Технологии'], ['books','Книги'], ['sport','Спорт'], ['beauty','Красота'],
+    ['home','Дом и уют'], ['music','Музыка'], ['art','Творчество'], ['cooking','Кулинария'],
+    ['travel','Путешествия'], ['games','Игры'], ['fashion','Мода'], ['pets','Питомцы']
+  ];
+  var HOBBY_MAP = {};
+  HOBBY_LIST.forEach(function (h) { HOBBY_MAP[h[0]] = h[1]; });
+
+  var COLORS = ['#FFD1DC','#E6E6FA','#E0F2FE','#D1FAE5','#FDE68A','#FECDD3','#DDD6FE','#FBCFE8'];
+
+  /* [title, desc, price, tier, gender, ages, hobbies, diy, icon] */
+  var RAW = [
+    /* ---------- TIER 1 ---------- */
+    ['Термокружка с гравировкой','Держит тепло 6 часов, а на корпусе — имя или короткая фраза.',1190,1,'any',['teen','young','adult','senior'],['tech','travel','home'],false,'mug'],
+    ['Набор новогодних носков','Три пары плотного хлопка с принтами, которые не стыдно подарить.',890,1,'any',['teen','young','adult','senior'],['fashion'],false,'textile'],
+    ['Книга-бестселлер в твёрдой обложке','Хорошее издание и закладка ручной работы в комплекте.',790,1,'any',['teen','young','adult','senior'],['books'],false,'book'],
+    ['Компактная настольная игра','Настолка на 20 минут — идеальна для вечера в кругу семьи.',1290,1,'any',['teen','young','adult'],['games'],false,'cube'],
+    ['Набор бомбочек для ванны','Шесть ароматов: хвоя, мандарин, корица, ваниль.',690,1,'female',['teen','young','adult'],['beauty','home'],false,'bottle'],
+    ['Ночник-звезда','Проецирует созвездия на потолок, питание от USB.',1150,1,'any',['child','teen','young'],['home','tech'],false,'lamp'],
+    ['Кружка-хамелеон','Меняет цвет от горячего напитка — работает как маленький фокус.',590,1,'any',['child','teen','young','adult'],['home'],false,'mug'],
+    ['Скетчбук и набор линеров','Плотная бумага 160 г/м² и шесть чёрных линеров разной толщины.',990,1,'any',['teen','young','adult'],['art'],false,'palette'],
+    ['Пазл на 1000 деталей','Зимний пейзаж — медитативное занятие на несколько вечеров.',850,1,'any',['teen','young','adult','senior'],['games','home'],false,'cube'],
+    ['Набор специй для глинтвейна','Восемь баночек с пряностями и карточка с рецептом.',740,1,'any',['young','adult','senior'],['cooking'],false,'bottle'],
+    ['Шарф-снуд крупной вязки','Мягкая пряжа, нейтральный серый — подойдёт к любому пальто.',1290,1,'any',['teen','young','adult','senior'],['fashion'],false,'textile'],
+    ['Павербанк на 10 000 мАч','Тонкий корпус, два выхода — спасёт в дороге.',1390,1,'any',['teen','young','adult'],['tech','travel'],false,'tech'],
+    ['Набор для выращивания зелени','Горшочек, грунт и семена — свежая зелень к январскому столу.',590,1,'any',['child','teen','senior'],['home','cooking'],false,'plant'],
+    ['Кожаный брелок с инициалами','Натуральная кожа и ручная гравировка.',490,1,'any',['young','adult'],['fashion'],false,'bag'],
+    ['Гирлянда-штра на окно','Тёплый свет, восемь режимов, управление с пульта.',990,1,'any',['teen','young','adult'],['home'],false,'lamp'],
+    ['Набор лакомств для питомца','Сушёные угощения без сахара и красителей в красивой банке.',690,1,'any',['child','young','adult','senior'],['pets'],false,'paw'],
+
+    /* ---------- TIER 2 ---------- */
+    ['Беспроводные наушники TWS','Кейс с зарядкой на сутки, приличный звук и шумоподавление.',2490,2,'any',['teen','young','adult'],['tech','music'],false,'headphones'],
+    ['Термос 0,75 л','Двойная сталь, крышка-кружка, держит тепло до 12 часов.',2190,2,'any',['young','adult','senior'],['travel','home'],false,'mug'],
+    ['Набор художника','Акрил, кисти и холсты — всё, чтобы начать писать дома.',2890,2,'any',['teen','young','adult'],['art'],false,'palette'],
+    ['Умная RGB-лампа','Миллион оттенков и сценарии под настроение через приложение.',2390,2,'any',['teen','young','adult'],['tech','home'],false,'lamp'],
+    ['Кофейный набор','Свежее зерно, воронка и фильтры — домашняя альтернатива кофейне.',2690,2,'any',['young','adult'],['cooking'],false,'coffee'],
+    ['Массажный ролик и мяч','Помогает разгрузить спину после долгого дня за компьютером.',1890,2,'any',['young','adult'],['sport'],false,'gift'],
+    ['Сертификат в кино на двоих','Два билета на любой сеанс плюс большой попкорн.',1600,2,'any',['teen','young','adult'],[],false,'ticket'],
+    ['Кожаный кошелёк','Компактный, с блокировкой RFID и отделением для карт.',2900,2,'male',['young','adult','senior'],['fashion'],false,'bag'],
+    ['Набор уходовой косметики','Очищение, сыворотка и крем — базовый зимний уход.',2790,2,'female',['young','adult'],['beauty'],false,'bottle'],
+    ['Портативная колонка','Громкая, влагозащищённая, живёт 12 часов без розетки.',2990,2,'any',['teen','young','adult'],['music','travel'],false,'speaker'],
+    ['Плед и книга','Плед из микрофлиса и роман, который все советуют этой зимой.',2400,2,'any',['young','adult','senior'],['books','home'],false,'textile'],
+    ['Конструктор','Большой набор для сборки — на несколько вечеров точно.',2900,2,'any',['child','teen'],['games'],false,'cube'],
+    ['Набор для кастомизации чехла','Чехол, краски и трафареты — дизайн придумывает сам получатель.',1700,2,'any',['teen','young'],['tech','art'],false,'tech'],
+    ['Будильник-рассвет','Имитация восхода и мягкий звук — просыпаться проще.',3200,2,'any',['young','adult'],['home','tech'],false,'lamp'],
+    ['Умная поилка-фонтан','Тихий насос и фильтр — питомец будет пить охотнее.',2400,2,'any',['young','adult','senior'],['pets','home'],false,'paw'],
+
+    /* ---------- TIER 3 ---------- */
+    ['Фитнес-браслет','Пульс, сон, шаги и уведомления — неделя без зарядки.',4490,3,'any',['teen','young','adult'],['sport','tech'],false,'tech'],
+    ['Механическая клавиатура','Тактильные переключатели и подсветка — для работы и игр.',5900,3,'any',['teen','young','adult'],['tech','games'],false,'tech'],
+    ['Гейзерная кофеварка и кофемолка','Полный домашний набор для крепкого утреннего кофе.',4800,3,'any',['young','adult','senior'],['cooking','home'],false,'coffee'],
+    ['Сертификат на мастер-класс','Гончарный круг или живопись маслом — два часа нового опыта.',3900,3,'any',['teen','young','adult'],['art'],false,'ticket'],
+    ['Кожаный рюкзак','Городской, с отделением под ноутбук 14 дюймов.',6900,3,'any',['young','adult'],['fashion','travel'],false,'bag'],
+    ['Нишевый парфюм 50 мл','Древесно-пряный аромат — самый «зимний» из линейки.',5500,3,'female',['young','adult'],['beauty'],false,'bottle'],
+    ['Ретро-консоль с играми','Сотни классических игр и два геймпада в комплекте.',4900,3,'any',['teen','young','adult'],['games'],false,'gamepad'],
+    ['Набор профессиональных ножей','Три ножа и точилка — для тех, кто серьёзно относится к готовке.',5400,3,'any',['adult','senior'],['cooking','home'],false,'gift'],
+    ['Годовая подписка на онлайн-кинотеатр','Целый год премьер и сериалов без лишних трат.',3600,3,'any',['teen','young','adult'],['tech'],false,'ticket'],
+    ['Абонемент в бассейн на месяц','Восемь занятий и полотенце в подарок.',4200,3,'any',['young','adult','senior'],['sport'],false,'ticket'],
+    ['Мини-проектор','Кино на стене в любой комнате, размер до 120 дюймов.',7400,3,'any',['young','adult'],['tech','home'],false,'lamp'],
+    ['Большая настольная игра','Хит прошлого сезона на 2–5 человек и вечер-эпопею.',4500,3,'any',['teen','young','adult'],['games'],false,'cube'],
+    ['Набор для домашней сыроварни','Всё для первой моцареллы и рикотты дома.',5200,3,'male',['adult','senior'],['cooking'],false,'gift'],
+    ['Домик-лежанка для питомца','Тёплый домик с ортопедической подушкой и съёмным чехлом.',4200,3,'any',['young','adult'],['pets','home'],false,'paw'],
+
+    /* ---------- TIER 4 ---------- */
+    ['Смартфон среднего сегмента','Хорошая камера и батарея на два дня — рабочий апгрейд.',24900,4,'any',['teen','young','adult','senior'],['tech'],false,'tech'],
+    ['Смарт-часы','Экран AMOLED, GPS и полторы недели автономности.',18900,4,'any',['young','adult'],['tech','sport'],false,'tech'],
+    ['Кофемашина для дома','Автоматическая, с капучинатором — кофейня переезжает домой.',32000,4,'any',['adult','senior'],['cooking','home'],false,'coffee'],
+    ['Электросамокат','Складная рама, запас хода 30 км — для города и парка.',29000,4,'any',['teen','young','adult'],['sport','travel'],false,'gift'],
+    ['Парфюм люкс и уход','Большой флакон и набор миниатюр в подарочной упаковке.',12500,4,'female',['young','adult'],['beauty'],false,'bottle'],
+    ['Дизайнерская сумка','Кожаная модель вне сезонов — носится годами.',21000,4,'female',['young','adult'],['fashion'],false,'bag'],
+    ['Игровая консоль','Новое поколение и второй геймпад для совместных вечеров.',46000,4,'any',['teen','young','adult'],['games'],false,'gamepad'],
+    ['Онлайн-курс по новой профессии','Полгода обучения с наставником и портфолио в конце.',39000,4,'any',['young','adult'],['tech','art'],false,'ticket'],
+    ['Поездка на выходные','Два дня в другом городе: билеты и отель уже включены.',28000,4,'any',['young','adult'],['travel'],false,'ticket'],
+    ['Робот-пылесос','С влажной уборкой и построением карты квартиры.',27000,4,'any',['adult','senior'],['home','tech'],false,'tech'],
+    ['Камера и объектив','Беззеркальная тушка и светосильный фикс — старт в фото.',55000,4,'any',['young','adult'],['art','tech'],false,'tech'],
+
+    /* ---------- DIY ---------- */
+    ['Адвент-календарь с заданиями','24 конверта с маленькими сюрпризами и записками — делается за вечер.',700,1,'any',['child','teen','young','adult'],['art','home'],true,'frame'],
+    ['Свечи из вощины с хвоей','Скручиваются за 15 минут, пахнут настоящей ёлкой.',600,1,'any',['young','adult','senior'],['home','beauty'],true,'candle'],
+    ['Домашнее печенье в коробке','Имбирные звёзды и ручная роспись глазурью.',500,1,'any',['child','young','adult','senior'],['cooking'],true,'cookie'],
+    ['Фотоколлаж в рамке ручной работы','Распечатанные кадры года и рамка, расписанная вручную.',900,1,'any',['young','adult','senior'],['art','home'],true,'frame'],
+    ['Зимний чай своего сбора','Смесь иван-чая, шиповника и сушёных ягод в стеклянной банке.',800,1,'any',['adult','senior'],['cooking','home'],true,'mug'],
+    ['Игрушка-дразнилка для питомца','Плетётся из джута за полчаса — и хвост счастлив.',450,1,'any',['young','adult'],['pets','art'],true,'paw'],
+    ['Вязаный шарф','Крупная вязка, уходит два вечера и один моток пряжи.',1400,2,'any',['teen','young','adult','senior'],['fashion'],true,'textile'],
+    ['Скрапбук-альбом «Год в картинках»','Альбом с билетами, фото и заметками о совместном годе.',1800,2,'any',['young','adult','senior'],['art'],true,'book'],
+    ['Плед-сюрприз с карманами','В каждый карман вшит маленький подарок или записка.',2200,2,'any',['child','teen','young'],['home'],true,'textile'],
+    ['Настольная игра ручной работы','Деревянные фишки и поле, расписанные под конкретную компанию.',1500,2,'any',['teen','young','adult'],['games','art'],true,'cube'],
+    ['Варежки с вышивкой','Тёплая шерсть и инициалы получателя на манжете.',1100,2,'female',['teen','young','adult','senior'],['fashion'],true,'textile'],
+    ['Кастомный чехол для телефона','Прозрачный чехол, сухоцветы и немного терпения.',1200,2,'any',['teen','young'],['tech','art'],true,'tech']
+  ];
+
+  var GIFTS = RAW.map(function (r, i) {
+    return {
+      id: i, t: r[0], d: r[1], p: r[2], tier: r[3],
+      g: r[4], ages: r[5], h: r[6], diy: !!r[7], icon: r[8]
+    };
+  });
+
+  /* ---- Инструкции для подарков своими руками ---- */
+  var DIY = {
+    'Адвент-календарь с заданиями': {
+      m: ['24 крафт-конверта', 'Плотный картон или ватман для основы', 'Двусторонний скотч и клей-карандаш', 'Маркер, штампы или наклейки-цифры', 'Мелкие сюрпризы: конфеты, наклейки, записки'],
+      s: ['Нарежьте основу на 24 квадрата и пронумеруйте их от 1 до 24.', 'Наклейте конверты на основу в произвольном порядке и подпишите числа.', 'В каждый конверт положите маленький сюрприз и записку с заданием.', 'Повесьте календарь на стену и откройте первый конверт 1 декабря.']
+    },
+    'Свечи из вощины с хвоей': {
+      m: ['Листы вощины', 'Фитиль из хлопка', 'Несколько веточек хвои или сушёных цветов', 'Ножницы и линейка', 'Плоская тарелка или подсвечник'],
+      s: ['Отрежьте лист вощины по ширине фитиля и положите фитиль на край.', 'Скручивайте лист вокруг фитиля, плотно прижимая пальцами.', 'Вставьте веточку хвои между слоями на середине скрутки.', 'Подрежьте фитиль до 1 см и поставьте свечу в подсвечник.']
+    },
+    'Домашнее печенье в коробке': {
+      m: ['Мука, масло, сахар, мёд и специи для пряничного теста', 'Формочки-звёздочки', 'Сахарная глазурь и кондитерский мешочек', 'Красивая картонная коробка', 'Пищевая плёнка или пергамент'],
+      s: ['Замесите тесто и уберите его в холодильник на час.', 'Раскатайте тесто и вырежьте звёздочки, выпекайте 8–10 минут при 180 °C.', 'Остудите печенье и распишите глазурью, дайте высохнуть.', 'Выложите печенье в коробку через пергамент и перевяжите лентой.']
+    },
+    'Фотоколлаж в рамке ручной работы': {
+      m: ['Деревянная или картонная рамка', '8–12 распечатанных фотографий', 'Акриловые краски и кисть', 'Клей-карандаш и ножницы', 'Лента или шпагат для декора'],
+      s: ['Раскрасьте рамку акрилом в один-два цвета и дайте высохнуть.', 'Разложите фото на листе-основе, подберите композицию.', 'Приклейте фотографии внахлёст, оставляя рамку по краям.', 'Вставьте лист в рамку и добавьте ленту или шпагат для подвеса.']
+    },
+    'Зимний чай своего сбора': {
+      m: ['Иван-чай или чёрный чай', 'Сушёный шиповник и ягоды (клюква, брусника)', 'Палочка корицы и звёздочка бадьяна', 'Стеклянная банка с крышкой', 'Карточка с рецептом заваривания'],
+      s: ['Просушите ягоды и шиповник, если они свежие.', 'Смешайте чай, ягоды и специи в пропорции 3:1:1.', 'Пересыпьте смесь в сухую стеклянную банку.', 'Подпишите карточку: 1 ч. ложка на 200 мл, настаивать 5 минут.']
+    },
+    'Игрушка-дразнилка для питомца': {
+      m: ['Джутовый или хлопковый шнур 3–4 мм', 'Палочка длиной 30 см', 'Ножницы', 'Несколько пёрышек или полосок ткани'],
+      s: ['Отрежьте 6–8 отрезков шнура одинаковой длины.', 'Свяжите их вместе посередине и заплетите косичку.', 'Привяжите косичку к палочке прочным узлом.', 'На свободные концы прикрепите пёрышки или полоски ткани.']
+    },
+    'Вязаный шарф': {
+      m: ['2–3 мотка толстой пряжи', 'Спицы № 8–10', 'Крючок для закрытия петель', 'Сантиметровая лента'],
+      s: ['Наберите 20–24 петли — это ширина будущего шарфа.', 'Вяжите лицевой гладью или резинкой 2×2 до нужной длины.', 'Длина шарфа — примерно 150–170 см, примеряйте по ходу.', 'Закройте петли и спрячьте кончики пряжи крючком.']
+    },
+    'Скрапбук-альбом «Год в картинках»': {
+      m: ['Плотный альбом или картон для основы', 'Распечатанные фото, билеты, чеки', 'Цветная бумага и наклейки', 'Двусторонний скотч и клей', 'Маркеры для подписей'],
+      s: ['Разложите фотографии и билеты по хронологии года.', 'Приклейте их на страницы, оставляя место для подписей.', 'Добавьте цветную бумагу и наклейки как фон.', 'Подпишите маркером даты и короткие комментарии к каждому кадру.']
+    },
+    'Плед-сюрприз с карманами': {
+      m: ['Отрез мягкого флиса 150×120 см', 'Лоскуты ткани для карманов', 'Нитки и швейная машинка или игла', 'Мелкие подарки и записки', 'Ножницы и булавки'],
+      s: ['Разложите флис и разметьте места для 6–8 карманов.', 'Вырежьте карманы из лоскутов и пришейте по трём сторонам.', 'Вложите в каждый карман маленький подарок или записку.', 'Обработайте края пледа или оставьте их необработанными для мягкости.']
+    },
+    'Настольная игра ручной работы': {
+      m: ['Лист плотного картона для игрового поля', 'Деревянные фишки или пуговицы', 'Кубик и цветные маркеры', 'Правила, написанные от руки', 'Красивая коробка'],
+      s: ['Придумайте простое правило: 20–30 клеток, ловушки и бонусы.', 'Нарисуйте поле маркерами и раскрасьте сектора.', 'Подберите фишки для каждого игрока.', 'Напишите правила от руки и сложите игру в коробку.']
+    },
+    'Варежки с вышивкой': {
+      m: ['Пара шерстяных варежек', 'Пяльцы небольшого диаметра', 'Мулине контрастного цвета', 'Игла для вышивания', 'Водорастворимый маркер'],
+      s: ['Наметьте маркером место вышивки на манжете.', 'Заправьте манжету в пяльцы и натяните ткань.', 'Вышейте инициалы или простой узор швом «назад иголку».', 'Спрячьте кончики нити внутрь и отпарьте вышивку утюгом.']
+    },
+    'Кастомный чехол для телефона': {
+      m: ['Прозрачный силиконовый чехол', 'Сухоцветы и маленькие лепестки', 'Прозрачный клей или эпоксидная смола', 'Пинцет', 'Зубочистка'],
+      s: ['Разложите сухоцветы на столе и придумайте узор.', 'Нанесите тонкий слой клея на внутреннюю сторону чехла.', 'Пинцетом выложите цветы по узору и прижмите.', 'Дайте высохнуть сутки и вставьте телефон в чехол.']
+    }
+  };
+
+  /* ============================================================
+     2. ИЛЛЮСТРАЦИИ — WEBP
+     ============================================================ */
+
+  var ICON_FILES = {
+    gift:       'icons/icon-gift.webp',
+    mug:        'icons/icon-mug.webp',
+    book:       'icons/icon-book.webp',
+    cube:       'icons/icon-cube.webp',
+    bottle:     'icons/icon-bottle.webp',
+    lamp:       'icons/icon-lamp.webp',
+    palette:    'icons/icon-palette.webp',
+    textile:    'icons/icon-textile.webp',
+    tech:       'icons/icon-tech.webp',
+    headphones: 'icons/icon-headphones.webp',
+    plant:      'icons/icon-plant.webp',
+    paw:        'icons/icon-paw.webp',
+    ticket:     'icons/icon-ticket.webp',
+    coffee:     'icons/icon-coffee.webp',
+    speaker:    'icons/icon-speaker.webp',
+    gamepad:    'icons/icon-gamepad.webp',
+    candle:     'icons/icon-candle.webp',
+    cookie:     'icons/icon-cookie.webp',
+    frame:      'icons/icon-frame.webp',
+    bag:        'icons/icon-bag.webp'
+  };
+
+  function iconImg(name) {
+    var src = ICON_FILES[name] || ICON_FILES.gift;
+    return '<img class="art" src="' + src + '" alt="" width="128" height="128" loading="lazy" decoding="async" draggable="false">';
+  }
+
+  /* ============================================================
+     3. DOM
+     ============================================================ */
+
+  var form       = document.getElementById('giftForm');
+  var hobbiesBox = document.getElementById('hobbies');
+  var errorEl    = document.getElementById('formError');
+  var grid       = document.getElementById('grid');
+  var emptyEl    = document.getElementById('empty');
+  var titleEl    = document.getElementById('resultsTitle');
+  var againBtn   = document.getElementById('againBtn');
+  var statusEl   = document.getElementById('status');
+
+  var modal        = document.getElementById('modal');
+  var modalArt     = document.getElementById('modalArt');
+  var modalKicker  = document.getElementById('modalKicker');
+  var modalTitle   = document.getElementById('modalTitle');
+  var modalDesc    = document.getElementById('modalDesc');
+  var modalMats    = document.getElementById('modalMaterials');
+  var modalSteps   = document.getElementById('modalSteps');
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var prefs = null;
+  var shown = new Set();
+  var animating = false;
+  var firstRenderDone = false;
+  var lastFocused = null;
+
+  /* ---- увлечения ---- */
+  HOBBY_LIST.forEach(function (h) {
+    var label = document.createElement('label');
+    label.className = 'chip';
+    label.innerHTML = '<input type="checkbox" name="hobby" value="' + h[0] + '"><span>' + h[1] + '</span>';
+    hobbiesBox.appendChild(label);
+  });
+
+  /* ============================================================
+     4. ЛОГИКА ПОДБОРА
+     ============================================================ */
+
+  function score(gift, p) {
+    var s = 0;
+    if (p.gender !== 'any') {
+      if (gift.g === p.gender) s += 2;
+      else if (gift.g !== 'any') s -= 8;
+    }
+    if (gift.ages.indexOf(p.age) !== -1) s += 3;
+    for (var i = 0; i < p.hobbies.length; i++) {
+      if (gift.h.indexOf(p.hobbies[i]) !== -1) s += 5;
+    }
+    if (p.diy === 'yes') s += gift.diy ? 5 : 0;
+    if (p.diy === 'no' && gift.diy) s -= 4;
+    return s;
+  }
+
+  function pickGifts(p, exclude) {
+    var pool = GIFTS
+      .map(function (g) { return { g: g, i: g.id, s: score(g, p) }; })
+      .filter(function (x) { return x.g.tier <= p.maxTier && !exclude.has(x.i); })
+      .sort(function (a, b) { return (b.s - a.s) || (a.i - b.i); });
+
+    var chosen = [];
+    function has(x) { return chosen.some(function (c) { return c.i === x.i; }); }
+
+    for (var tier = 1; tier <= p.maxTier && chosen.length < 5; tier++) {
+      for (var k = 0; k < pool.length; k++) {
+        if (pool[k].g.tier === tier && !has(pool[k])) { chosen.push(pool[k]); break; }
+      }
+    }
+
+    if (p.diy !== 'no') {
+      var hasDiy = chosen.some(function (x) { return x.g.diy; });
+      if (!hasDiy) {
+        for (var m = 0; m < pool.length; m++) {
+          if (pool[m].g.diy && !has(pool[m])) {
+            if (chosen.length >= 5) chosen.pop();
+            chosen.push(pool[m]);
+            break;
+          }
+        }
+      }
+    }
+
+    for (var n = 0; n < pool.length && chosen.length < 5; n++) {
+      if (!has(pool[n])) chosen.push(pool[n]);
+    }
+
+    return chosen.slice(0, 5).sort(function (a, b) {
+      return (a.g.tier - b.g.tier) || (b.s - a.s);
+    });
+  }
+
+  /* ============================================================
+     5. РЕНДЕР
+     ============================================================ */
+
+  function fmtPrice(n) { return n.toLocaleString('ru-RU') + ' ₽'; }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function buildCard(item, index) {
+    var g = item.g;
+    var isDIY = g.diy;
+    var el = document.createElement(isDIY ? 'article' : 'a');
+
+    el.className = isDIY ? 'card card--diy' : 'card';
+    el.style.setProperty('--i', index);
+    el.style.setProperty('--c', COLORS[index % COLORS.length]);
+
+    if (isDIY) {
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.dataset.diy = g.t;
+      el.setAttribute('aria-label', g.t + '. Подарок своими руками. Открыть пошаговую инструкцию.');
+    } else {
+      el.href = 'https://market.yandex.ru/search?text=' + encodeURIComponent(g.t);
+      el.target = '_blank';
+      el.rel = 'noopener noreferrer';
+      el.setAttribute('aria-label', g.t + '. Открыть поиск товара в новой вкладке.');
+    }
+
+    var tags = g.h.slice(0, 2).map(function (h) {
+      return '<span class="tag">' + HOBBY_MAP[h] + '</span>';
+    }).join('');
+
+    el.innerHTML =
+      '<div class="thumb">' +
+        '<span class="thumb-glow" aria-hidden="true"></span>' +
+        '<div class="thumb-stage">' + iconImg(g.icon) + '</div>' +
+        (isDIY ? '<span class="thumb-diy">Своими руками</span>' : '<span class="thumb-go" aria-hidden="true">↗</span>') +
+        '<span class="thumb-price">' + fmtPrice(g.p) + '</span>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<h3 class="card-title">' + g.t + '</h3>' +
+        '<p class="card-desc">' + g.d + '</p>' +
+        '<div class="tags">' + tags + '</div>' +
+        '<span class="card-cta">' +
+          (isDIY ? 'Инструкция и материалы' : 'Найти в магазине') +
+          '<span class="arr" aria-hidden="true">→</span>' +
+        '</span>' +
+      '</div>';
+
+    return el;
+  }
+
+  function renderCards(list, scrollTo) {
+    if (animating) return;
+    animating = true;
+
+    var oldCards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+    var waitTime = 0;
+
+    if (oldCards.length) {
+      oldCards.forEach(function (el, i) { el.style.setProperty('--i', i); });
+      oldCards.forEach(function (el) { el.classList.add('is-out'); });
+      waitTime = reduceMotion ? 0 : 420 + oldCards.length * 48;
+    }
+
+    sleep(waitTime).then(function () {
+      grid.innerHTML = '';
+      emptyEl.hidden = true;
+
+      list.forEach(function (item, i) {
+        grid.appendChild(buildCard(item, i));
+      });
+
+      titleEl.textContent = 'Ваши 5 идей';
+      againBtn.hidden = false;
+      statusEl.textContent = 'Подобрано пять идей подарков.';
+
+      animating = false;
+
+      if (scrollTo && !firstRenderDone && window.innerWidth < 1024) {
+        document.querySelector('.results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      firstRenderDone = true;
+    });
+  }
+
+  /* ============================================================
+     6. МОДАЛЬНОЕ ОКНО
+     ============================================================ */
+
+  function openModal(title) {
+    var gift = GIFTS.filter(function (g) { return g.t === title; })[0];
+    var info = DIY[title];
+    if (!gift || !info) return;
+
+    lastFocused = document.activeElement;
+
+    modalArt.innerHTML = iconImg(gift.icon);
+    modalKicker.textContent = 'Своими руками · ' + fmtPrice(gift.p);
+    modalTitle.textContent = gift.t;
+    modalDesc.textContent = gift.d;
+
+    modalMats.innerHTML = info.m.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    modalSteps.innerHTML = info.s.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+
+    modal.classList.remove('is-closing');
+    modal.hidden = false;
+    document.body.classList.add('is-locked');
+
+    var closeBtn = modal.querySelector('.modal-close');
+    setTimeout(function () { closeBtn.focus(); }, 60);
+  }
+
+  function closeModal() {
+    if (modal.hidden || modal.classList.contains('is-closing')) return;
+
+    modal.classList.add('is-closing');
+    document.body.classList.remove('is-locked');
+
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      modal.hidden = true;
+      modal.classList.remove('is-closing');
+      if (lastFocused && lastFocused.focus) lastFocused.focus();
+    }
+
+    modal.querySelector('.modal-panel').addEventListener('animationend', finish, { once: true });
+    setTimeout(finish, reduceMotion ? 40 : 340);
+  }
+
+  modal.addEventListener('click', function (e) {
+    if (e.target.hasAttribute('data-close') || e.target.closest('[data-close]')) closeModal();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Tab' && !modal.hidden) {
+      var focusable = modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])');
+      if (!focusable.length) return;
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ============================================================
+     7. ОБРАБОТЧИКИ
+     ============================================================ */
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var fd = new FormData(form);
+    var gender  = fd.get('gender');
+    var age     = fd.get('age');
+    var hobbies = fd.getAll('hobby');
+    var budget  = Number(fd.get('budget') || 4);
+    var diy     = fd.get('diy') || 'any';
+
+    var missing = [];
+    if (!gender) missing.push('пол');
+    if (!age) missing.push('возраст');
+    if (!hobbies.length) missing.push('хотя бы одно увлечение');
+
+    if (missing.length) {
+      errorEl.hidden = false;
+      errorEl.textContent = 'Осталось выбрать: ' + missing.join(', ') + '.';
+      return;
+    }
+
+    errorEl.hidden = true;
+
+    prefs = { gender: gender, age: age, hobbies: hobbies, maxTier: budget, diy: diy };
+    shown = new Set();
+
+    var list = pickGifts(prefs, shown);
+    list.forEach(function (x) { shown.add(x.i); });
+
+    firstRenderDone = false;
+    renderCards(list, true);
+  });
+
+  againBtn.addEventListener('click', function () {
+    if (!prefs) return;
+
+    var list = pickGifts(prefs, shown);
+    if (list.length < 5) {
+      shown = new Set();
+      list = pickGifts(prefs, shown);
+    }
+    list.forEach(function (x) { shown.add(x.i); });
+
+    renderCards(list, false);
+  });
+
+  /* клик по карточке */
+  grid.addEventListener('click', function (e) {
+    var card = e.target.closest('.card');
+    if (!card) return;
+    if (card.dataset.diy) {
+      e.preventDefault();
+      openModal(card.dataset.diy);
+    }
+  });
+
+  grid.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var card = e.target.closest('.card');
+    if (card && card.dataset.diy) {
+      e.preventDefault();
+      openModal(card.dataset.diy);
+    }
+  });
+
+  /* ============================================================
+     8. СНЕЖНЫЙ ШАР — 5 вариантов прыжка
+     ============================================================ */
+
+  (function initGlobe() {
+    var globe = document.getElementById('globe');
+    var stage = document.getElementById('globeStage');
+    var canvas = document.getElementById('globeCanvas');
+    if (!globe || !canvas || !stage) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var W = 0, H = 0, CX = 0, CY = 0, R = 0;
+    var parts = [];
+    var raf = null;
+    var lastT = 0;
+    var idleFrames = 0;
+
+    /* --- Прыжок: 5 разных вариантов по кругу --- */
+    var bounceIdx = 0;
+    var bounceTimer = null;
+    var BOUNCE_CLASSES = [
+      'is-bouncing-1',
+      'is-bouncing-2',
+      'is-bouncing-3',
+      'is-bouncing-4',
+      'is-bouncing-5'
+    ];
+
+    function bounceGlobe() {
+      if (reduceMotion) return;
+
+      // Снимаем все возможные классы
+      for (var i = 0; i < BOUNCE_CLASSES.length; i++) {
+        stage.classList.remove(BOUNCE_CLASSES[i]);
+      }
+
+      // Выбираем следующий вариант по кругу (никогда не повторяется подряд)
+      bounceIdx = (bounceIdx + 1) % BOUNCE_CLASSES.length;
+      var cls = BOUNCE_CLASSES[bounceIdx];
+
+      // Принудительный reflow — чтобы анимация перезапустилась
+      void stage.offsetWidth;
+      stage.classList.add(cls);
+
+      if (bounceTimer) clearTimeout(bounceTimer);
+      bounceTimer = setTimeout(function () {
+        stage.classList.remove(cls);
+        bounceTimer = null;
+      }, 1300);
+    }
+
+    function initParts() {
+      parts = [];
+      var n = reduceMotion ? 40 : 84;
+      for (var i = 0; i < n; i++) {
+        var a = Math.random() * Math.PI * 2;
+        var rad = Math.sqrt(Math.random()) * Math.max(1, R - 6);
+        parts.push({
+          x: CX + Math.cos(a) * rad,
+          y: CY + Math.sin(a) * rad,
+          vx: 0, vy: 0,
+          r: 1 + Math.random() * 2.4,
+          ph: Math.random() * Math.PI * 2,
+          al: 0.5 + Math.random() * 0.5
+        });
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,' + p.al.toFixed(2) + ')';
+        ctx.fill();
+      }
+    }
+
+    function resize() {
+      var rect = globe.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = rect.width; H = rect.height;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      CX = W / 2; CY = H / 2;
+      R = Math.min(W, H) / 2 - 6;
+
+      if (!parts.length) {
+        initParts();
+      } else {
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i];
+          var dx = p.x - CX, dy = p.y - CY;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          var m = R - p.r;
+          if (d > m && d > 0.001) { p.x = CX + dx / d * m; p.y = CY + dy / d * m; }
+        }
+      }
+      draw();
+    }
+
+    function tick(t) {
+      raf = null;
+      var dt = lastT ? Math.min(t - lastT, 40) : 16;
+      lastT = t;
+      var k = dt / 16.67;
+      if (!(k > 0)) k = 1;
+
+      var maxV = 0;
+
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+
+        if (!reduceMotion) {
+          p.vy += 0.013 * k;
+          p.vx += Math.sin(t / 1200 + p.ph) * 0.009 * k;
+        }
+
+        var damp = Math.pow(0.987, k);
+        p.vx *= damp;
+        p.vy *= damp;
+        p.x += p.vx * k;
+        p.y += p.vy * k;
+
+        var dx = p.x - CX, dy = p.y - CY;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        var m = R - p.r;
+        if (d > m && d > 0.001) {
+          var nx = dx / d, ny = dy / d;
+          p.x = CX + nx * m;
+          p.y = CY + ny * m;
+          var dot = p.vx * nx + p.vy * ny;
+          if (dot > 0) {
+            p.vx -= 2 * dot * nx * 0.62;
+            p.vy -= 2 * dot * ny * 0.62;
+          }
+        }
+
+        var sp = Math.abs(p.vx) + Math.abs(p.vy);
+        if (sp > maxV) maxV = sp;
+      }
+
+      draw();
+
+      if (reduceMotion && maxV < 0.08) {
+        idleFrames++;
+        if (idleFrames > 40) { lastT = 0; return; }
+      } else {
+        idleFrames = 0;
+      }
+
+      raf = requestAnimationFrame(tick);
+    }
+
+    function start() {
+      idleFrames = 0;
+      if (raf) return;
+      lastT = 0;
+      raf = requestAnimationFrame(tick);
+    }
+
+    function shakeBy(dx, dy) {
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.vx -= dx * 0.16 * (0.6 + Math.random() * 0.8);
+        p.vy -= dy * 0.16 * (0.6 + Math.random() * 0.8);
+        var sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+        if (sp > 16) { p.vx = p.vx / sp * 16; p.vy = p.vy / sp * 16; }
+      }
+      start();
+    }
+
+    function burst() {
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.vx += (Math.random() - 0.5) * 7;
+        p.vy += (Math.random() - 0.5) * 7 - 2;
+      }
+      start();
+    }
+
+    var dragging = false, lastX = 0, lastY = 0;
+
+    globe.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (globe.setPointerCapture) {
+        try { globe.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      bounceGlobe();
+      burst();
+      e.preventDefault();
+    });
+
+    globe.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - lastX;
+      var dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (dx || dy) shakeBy(dx, dy);
+    });
+
+    function endDrag() { dragging = false; }
+    globe.addEventListener('pointerup', endDrag);
+    globe.addEventListener('pointercancel', endDrag);
+    globe.addEventListener('lostpointercapture', endDrag);
+    window.addEventListener('pointerup', endDrag);
+
+    globe.addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        bounceGlobe();
+        burst();
+      }
+    });
+
+    window.addEventListener('resize', resize);
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () { resize(); }).observe(globe);
+    }
+
+    resize();
+    start();
+  })();
+
+  /* ============================================================
+     9. СНЕГ ФОНА
+     ============================================================ */
+
+  (function initSnow() {
+    if (reduceMotion) return;
+
+    var canvas = document.getElementById('snow');
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var flakes = [], W = 0, H = 0;
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var count = Math.min(Math.round((W * H) / 22000), 130);
+      flakes = [];
+      for (var i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 0.8 + Math.random() * 2.1,
+          s: 0.22 + Math.random() * 0.85,
+          a: 0.3 + Math.random() * 0.5,
+          p: Math.random() * Math.PI * 2,
+          w: 0.35 + Math.random() * 1.15
+        });
+      }
+    }
+
+    function tick(t) {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.s;
+        f.x += Math.sin(t / 2600 + f.p) * f.w * 0.55;
+        if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+        if (f.x > W + 6) f.x = -6;
+        if (f.x < -6) f.x = W + 6;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    requestAnimationFrame(tick);
+  })();
+
+})();
+</script>
+</body>
+</html>
